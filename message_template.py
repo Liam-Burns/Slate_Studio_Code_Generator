@@ -1,4 +1,4 @@
-
+from docx import Document
 
 def studio_rental_message(name, start_time, end_time, code): #returns the message template for the studio rental with parameters set in 
     return(f'''
@@ -10,7 +10,13 @@ Please ensure both doors are locked using the keypad LOCK button when you exit t
 You are welcome to move around any props or furniture within the studio. However, you must ensure that ALL props and furniture are returned to their original location prior to your session end time!\n
 Please ensure the entire space is picked up, and is clean and tidy before the end of your session. If you disposed of any food in the trash, please take the trash out with you.\n
 If you have any questions please don’t hesitate to contact us!\n
-https://slatestudiomanual.my.canva.site
-''')
+https://slatestudiomanual.my.canva.site''')
 
-print(studio_rental_message("John Doe", "10:00 AM", "12:00 PM", "1234"))
+def generate_studio_message_doc(name, start_time, end_time, code, booking_date): #generates a word document with the message template and saves it with the customer name and booking date
+    studio_message_word_doc = Document() #generates a new word document to write the message template to
+    studio_message_word_doc.add_heading("Studio Rental Message") #adds the title to the word document
+    studio_message_word_doc.add_paragraph(studio_rental_message(name, start_time, end_time, code)) #adds the message template to the word document with example parameters
+    studio_message_word_doc.save(f"/Users/liamburns/desktop/Coding/Generated Message/{name} {booking_date}.docx")  #saves the word document with the title of the customer name and booking date to the filepath specified
+
+# Example usage:
+#generate_studio_message_doc("Liam Burns", "10:00 AM", "12:00 PM", "1234", "10-23-2026")
