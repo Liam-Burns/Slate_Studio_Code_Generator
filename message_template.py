@@ -19,4 +19,4 @@ def generate_studio_message_doc(name, start_time, end_time, code, booking_date):
     studio_message_word_doc.save(f"/Users/liamburns/desktop/Coding/Generated Message/{name} {booking_date}.docx")  #saves the word document with the title of the customer name and booking date to the filepath specified
 
 # Example usage:
-# generate_studio_message_doc("Liam Burns", "10:00 AM", "12:00 PM", "1234", "10-23-2026")
+generate_studio_message_doc("Liam Burns", "10:00 AM", "12:00 PM", "1234", "10-23-2026")
