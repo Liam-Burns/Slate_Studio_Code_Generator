@@ -1,4 +1,3 @@
-
 #iterating through the columns to find the first blank cell
 def find_first_blank_cell (sheet):
     for column in sheet.iter_cols(min_col=2, max_col=None, min_row=1, max_row=11, values_only=None):
