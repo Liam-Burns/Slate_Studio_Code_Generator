@@ -15,11 +15,8 @@ Please ensure the entire space is picked up, and is clean and tidy before the en
 If you have any questions please don’t hesitate to contact us!\n
 https://slatestudiomanual.my.canva.site''')
 
+#Opens the mac's Messages application and inserts the studio message and phone number of customer
 def generate_text_message(message, phone_number):
     encoded_message = quote(message) #creates the message in bytes to pass to the url variable
     url = f"sms:{phone_number}&body={encoded_message}" #creates the URL to pass to the message run function below
     run(["open", url], check=True)
-
-# message_example = studio_rental_message("Liam Burns", "1:00", "2:00", "1234")
-# generate_text_message(message_example)
-
