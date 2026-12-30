@@ -1,6 +1,7 @@
 from urllib.parse import quote
 from subprocess import run
 
+# -------------------------------------- BEGIN Studio Rental Message Template-----------------------------------------------------------------
 def studio_rental_message(name, start_time, end_time, code): #returns the message template for the studio rental with parameters set in 
     return(f'''
 Hello, {name}!\n
@@ -14,8 +15,9 @@ You are welcome to move around any props or furniture within the studio. However
 Please ensure the entire space is picked up, and is clean and tidy before the end of your session. If you disposed of any food in the trash, please take the trash out with you.\n
 If you have any questions please don’t hesitate to contact us!\n
 https://slatestudiomanual.my.canva.site''')
+# -------------------------------------- END Studio Rental Message Template-------------------------------------------------------------------
 
-#Opens the mac's Messages application and inserts the studio message and phone number of customer
+#Opens the Mac's Messages application and inserts the studio message and phone number of customer
 def generate_text_message(message, phone_number):
     encoded_message = quote(message) #creates the message in bytes to pass to the url variable
     url = f"sms:{phone_number}&body={encoded_message}" #creates the URL to pass to the message run function below
